@@ -1,0 +1,1 @@
+build/\n*.xex\n*.exe\n*.obj\n*.pdb\n.env\n__pycache__/\n

@@ -1,0 +1,25 @@
+name: Build Xbox 360
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: [self-hosted, windows, xdk]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check XDK
+        shell: pwsh
+        run: |
+          if (-not $env:XEDK -or -not (Test-Path $env:XEDK)) {
+            throw "Configure XEDK no runner Windows com XDK instalado."
+          }
+      - name: Build with installed XDK
+        shell: cmd
+        run: call xdk\build_xex.cmd
+      - name: Upload XEX
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChatGPT-Xbox360-XEX
+          path: build\default.xex
